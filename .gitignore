@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-debug.log
+
+# Build output
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Lock files (optional - some prefer to commit these)
+# pnpm-lock.yaml
