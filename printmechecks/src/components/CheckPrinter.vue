@@ -122,8 +122,8 @@
 import print from 'print-js';
 import { ToWords } from 'to-words';
 import { ref, reactive, nextTick, watch, onMounted, onUnmounted } from 'vue'
-import { formatMoney } from '../utilities.ts'
-import { useAppStore } from '../stores/app.ts'
+import { formatMoney, type CheckData } from '../utilities'
+import { useAppStore } from '../stores/app'
 
 const state = useAppStore()
 
@@ -194,16 +194,16 @@ function saveToHistory () {
     localStorage.setItem('checkList', JSON.stringify(checkList))
 }
 
-function genNewCheck () {
+function genNewCheck (): CheckData {
     let checkList = JSON.parse(localStorage.getItem('checkList') || '[]')
     let recentCheck = checkList[checkList.length - 1]
-    let check = {}
+    let check = {} as CheckData
     check.accountHolderName = recentCheck?.accountHolderName || 'John Smith'
     check.accountHolderAddress = recentCheck?.accountHolderAddress || '123 Cherry Tree Lane'
     check.accountHolderCity = recentCheck?.accountHolderCity || 'New York'
     check.accountHolderState = recentCheck?.accountHolderState || 'NY'
     check.accountHolderZip = recentCheck?.accountHolderZip || '10001'
-    check.checkNumber = recentCheck?.checkNumber ? (parseInt(recentCheck?.checkNumber) + 1) : '100'
+    check.checkNumber = recentCheck?.checkNumber ? String(parseInt(recentCheck?.checkNumber) + 1) : '100'
     check.date = new Date().toLocaleDateString()
     check.bankName = recentCheck?.bankName || 'Bank Name, INC'
     check.amount = '0.00'
@@ -219,7 +219,7 @@ const check = reactive(
     genNewCheck()
 )
 
-const line = ref(null)
+const line = ref<HTMLElement | null>(null)
 
 watch(check, async () => {
     await nextTick(() => {
